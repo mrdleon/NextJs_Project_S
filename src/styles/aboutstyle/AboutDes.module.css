@@ -1,0 +1,119 @@
+/* ================================== */
+/* == 1. DESKTOP STYLES (DEFAULT)  == */
+/* ================================== */
+.aboutIntro {
+  padding: 4rem 1rem;
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 6rem; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.textContent {
+  flex: 1;
+  min-width: 300px;
+  text-align: left;
+}
+
+.textContent h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.textContent p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #555;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.imageContent {
+  flex: 1;
+  text-align: center;
+}
+
+.image {
+  border-radius: 20px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ================================== */
+/* == 2. TABLET STYLES (<= 1024px) == */
+/* ================================== */
+@media (max-width: 1024px) {
+  .aboutIntro {
+    min-height: auto;
+    padding: 4rem 0; 
+  }
+  .container {
+    flex-direction: column; 
+    padding: 0 2rem; 
+    gap: 2rem;
+  }
+  .imageContent {
+    order: 1; 
+    /* 👇 PERUBAHAN DI SINI: Batasi lebar gambar di tablet 👇 */
+    max-width: 80%;
+    margin-bottom: 1rem; /* Beri jarak tambahan di bawah gambar */
+  }
+  .textContent {
+    order: 2; 
+    width: 100%;
+  }
+  .textContent h1 {
+    text-align: center; 
+    font-size: 2.5rem;
+  }
+}
+
+/* ================================== */
+/* == 3. MOBILE LANDSCAPE (<= 480px) == */
+/* ================================== */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 1.5rem; 
+  }
+  .imageContent {
+      /* Kembalikan ke lebar penuh di mobile agar tetap menonjol */
+      max-width: 100%;
+  }
+  .textContent {
+    text-align: center; 
+    padding: 0 1rem; 
+  }
+  .textContent h1 {
+    font-size: 2rem; 
+  }
+  .textContent p {
+    font-size: 1rem;
+    text-align: justify; 
+  }
+}
+
+/* ================================== */
+/* == 4. MOBILE PORTRAIT (<= 320px) == */
+/* ================================== */
+@media (max-width: 320px) {
+  .container {
+    padding: 0 1rem; 
+  }
+  .textContent h1 {
+    font-size: 1.8rem; 
+  }
+}

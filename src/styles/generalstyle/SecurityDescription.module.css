@@ -1,0 +1,124 @@
+/* ================================== */
+/* == 1. DESKTOP STYLES (DEFAULT)  == */
+/* ================================== */
+.securityDescription {
+  padding: 4rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 2rem;
+  /* Di desktop, biarkan rata kiri sebagai default */
+}
+
+.header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.header p {
+  font-size: 1.1rem; /* Ukuran font sedikit disesuaikan */
+  color: #555;
+  margin-bottom: 1rem;
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+.featuresGrid {
+  display: grid;
+  /* Gunakan 2 kolom yang jelas untuk desktop */
+  grid-template-columns: repeat(2, 1fr); 
+  gap: 2rem;
+  justify-content: start;
+  align-items: stretch;
+}
+
+.card {
+  background: #f8f9fb;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  min-height: 260px;
+  height: 100%;
+  transition: transform 0.2s ease;
+  text-align: left;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card img,
+.card :global(img) {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1.2rem;
+}
+
+.card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+
+/* ================================== */
+/* == 2. TABLET STYLES (<= 1024px) == */
+/* ================================== */
+@media (max-width: 1024px) {
+  .header {
+    text-align: left; /* Pusatkan header */
+  }
+  .header p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .featuresGrid {
+    grid-template-columns: 1fr; /* Ubah menjadi 1 kolom */
+    justify-items: center; /* Pusatkan kartu di tengah grid */
+  }
+  .card {
+    max-width: 520px; /* Batasi lebar kartu agar tidak terlalu lebar */
+    width: 100%;
+  }
+}
+
+
+/* ================================== */
+/* == 3. MOBILE LANDSCAPE (<= 480px) == */
+/* ================================== */
+@media (max-width: 480px) {
+  .securityDescription {
+    padding: 3rem 1.5rem;
+  }
+  .header h2 {
+    font-size: 2rem;
+  }
+  .header p {
+    font-size: 1rem;
+  }
+  .card {
+    padding: 1.5rem;
+  }
+}
+
+
+/* ================================== */
+/* == 4. MOBILE PORTRAIT (<= 320px) == */
+/* ================================== */
+@media (max-width: 320px) {
+   .securityDescription {
+    padding: 3rem 1rem;
+  }
+}

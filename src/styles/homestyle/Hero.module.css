@@ -1,0 +1,127 @@
+/* ================================== */
+/* == 1. DESKTOP STYLES (DEFAULT)  == */
+/* ================================== */
+.hero {
+    background-color: #390aa8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    text-align: center;
+    padding: 2rem; 
+    overflow: hidden;
+    position: relative; 
+}
+
+.heroGlow {
+    display: block; 
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center bottom, rgba(255,255,255,0.3), transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.heroTitle {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px; 
+}
+
+.heroTitle h1 {
+    color: white;
+    /* 👇 PERUBAHAN 1: Pusatkan judul di desktop 👇 */
+    text-align: center; 
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    margin-bottom: 1rem;
+}
+
+.heroP {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.heroP p {
+  max-width: 600px;
+  margin: 0 auto; /* Pastikan paragraf juga di tengah */
+  /* 👇 PERUBAHAN 1: Pusatkan paragraf di desktop 👇 */
+  text-align: center;
+  color: white;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.heroCarousel {
+  display: flex;
+  /* 👇 PERUBAHAN 1: Pusatkan carousel di desktop 👇 */
+  justify-content: center;
+}
+
+.wordSlider {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  vertical-align: top;
+  margin-left: 0.5rem;
+  position: relative;
+}
+
+.wordSlider span {
+  display: block;
+  margin-left: 0.15em;
+  animation: slideWords 10s infinite;
+}
+
+@keyframes slideWords {
+  0%, 20% { transform: translateY(0%); }
+  25%, 40% { transform: translateY(-100%); }
+  45%, 60% { transform: translateY(-200%); }
+  65%, 80% { transform: translateY(0%); }
+  85%, 100% { transform: translateY(0%); }
+}
+
+
+/* ================================== */
+/* == 2. TABLET STYLES (<= 1024px) == */
+/* ================================== */
+@media (max-width: 1024px) {
+    .heroGlow {
+        display: none; 
+    }
+    .heroP p {
+        padding: 0 2rem; 
+    }
+}
+
+
+/* ================================== */
+/* == 3. MOBILE LANDSCAPE (<= 480px) == */
+/* ================================== */
+@media (max-width: 480px) {
+    .heroTitle h1 {
+        /* 👇 PERUBAHAN 2: Perkecil font di mobile 👇 */
+        font-size: clamp(1.6rem, 7vw, 2rem);
+    }
+    .heroP p {
+        font-size: 1em;
+        padding: 0 1rem;
+    }
+}
+
+
+/* ================================== */
+/* == 4. MOBILE PORTRAIT (<= 320px) == */
+/* ================================== */
+@media (max-width: 320px) {
+    .heroTitle h1 {
+        font-size: clamp(1.5rem, 7vw, 1.8rem);
+    }
+}

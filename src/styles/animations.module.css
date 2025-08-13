@@ -1,0 +1,23 @@
+/* Keadaan awal elemen: tersembunyi */
+.hidden {
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Variasi arah slide */
+.slideUp {
+  transform: translateY(50px);
+}
+.slideLeft {
+  transform: translateX(-50px);
+}
+.slideRight {
+  transform: translateX(50px);
+}
+
+
+/* Keadaan akhir elemen: terlihat */
+.visible {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}

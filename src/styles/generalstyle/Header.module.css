@@ -1,0 +1,135 @@
+/* 1. Gaya Dasar Header */
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 9%;
+  transition: all 0.4s ease;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.4s ease;
+}
+
+/* 2. Variasi Tampilan Header */
+/* A. Untuk HomePage (belum di-scroll) */
+.homeHeader {
+  background-color: transparent;
+}
+.homeHeader .logo,
+.homeHeader .desktopNavlist a,
+.homeHeader .menuIcon {
+  color: white;
+}
+.homeHeader .desktopNavlist a:hover {
+  border-bottom-color: white;
+}
+
+/* B. Untuk Page lain */
+.defaultHeader {
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.defaultHeader .logo,
+.defaultHeader .desktopNavlist a,
+.defaultHeader .menuIcon {
+  color: #2c077d;
+}
+.defaultHeader .desktopNavlist a:hover {
+  border-bottom-color: #2c077d;
+}
+
+/* C. Style Tambahan saat di scroling */
+.scrolled {
+  padding: 15px 9%;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.scrolled .logo,
+.scrolled .desktopNavlist a,
+.scrolled .menuIcon {
+  color: #2c077d;
+}
+
+/* 3. Navigasi Desktop */
+.desktopNavlist {
+  display: flex;
+  list-style: none;
+  gap: 35px;
+  margin: 0;
+  padding: 0;
+}
+
+.desktopNavlist a {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color .4s ease;
+  padding-bottom: 5px;
+}
+
+/* 4. Navigasi Mobile (Ikon & Panel) */
+.menuIcon {
+  font-size: 35px;
+  z-index: 10001;
+  cursor: pointer;
+  display: none;
+}
+
+.iconOpenOnHome {
+  color: #2c077d !important; 
+}
+
+.mobileNavlist {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 50px 20px;
+  gap: 20px;
+  list-style: none;
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 280px;
+  height: 100%;
+  background: white;
+  box-shadow: -5px 0px 15px rgba(0, 0, 0, 0.15);
+  transition: right .55s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.mobileNavlist.open {
+  right: 0;
+}
+
+.mobileNavlist a {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c077d;
+  text-decoration: none;
+}
+
+@media (max-width: 990px) {
+  .desktopNavlist {
+    display: none;
+  }
+  .menuIcon {
+    display: block;
+  }
+}
+
+@media (max-width: 1535px) {
+  .header {
+    padding: 15px 3%;
+  }
+}

@@ -1,0 +1,96 @@
+/* ================================== */
+/* == 1. DESKTOP STYLES (1024px+)  == */
+/* ================================== */
+.ceoSection {
+  background-image: url('/images/iseng.jpg');
+  color: white;
+  border-radius: 30px;
+  padding: 5rem 2rem;
+  margin: 5rem auto;
+  max-width: 1200px;
+  background-size: cover;
+  background-position: center;
+  position: relative; /* Wajib untuk overlay */
+  overflow: hidden;
+}
+
+/* Lapisan overlay gelap untuk keterbacaan teks */
+.ceoSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Hitam dengan 50% transparansi */
+  z-index: 1;
+}
+
+.content {
+  max-width: 700px;
+  margin-left: 3rem;
+  text-align: left;
+  z-index: 2; /* Pastikan konten di atas overlay */
+  position: relative;
+}
+
+.quote {
+  font-size: 1.5rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  font-style: italic; /* Tambahkan style italic untuk kutipan */
+}
+
+.author {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+/* ================================== */
+/* == 2. TABLET STYLES (<= 1024px) == */
+/* ================================== */
+@media (max-width: 1024px) {
+  .ceoSection {
+    padding: 4rem 2rem;
+    margin: 4rem 1rem; /* Kurangi margin agar tidak menempel di tepi */
+    border-radius: 24px;
+  }
+  .content {
+    margin: 0 auto; /* Pusatkan konten */
+    text-align: center; /* Pusatkan teks */
+    max-width: 600px; /* Sesuaikan lebar maksimum */
+  }
+  .quote {
+    font-size: 1.3rem;
+  }
+  .author {
+    font-size: 1.1rem;
+  }
+}
+
+/* ================================== */
+/* == 3. MOBILE LANDSCAPE (<= 480px) == */
+/* ================================== */
+@media (max-width: 480px) {
+  .ceoSection {
+    padding: 3rem 1.5rem;
+    margin: 3rem 1rem;
+    border-radius: 20px;
+  }
+  .quote {
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+  .author {
+    font-size: 1rem;
+  }
+}
+
+/* ================================== */
+/* == 4. MOBILE PORTRAIT (<= 320px) == */
+/* ================================== */
+@media (max-width: 320px) {
+  .ceoSection {
+    padding: 2.5rem 1rem;
+  }
+}

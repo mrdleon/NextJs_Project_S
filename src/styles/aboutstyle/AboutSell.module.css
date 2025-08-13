@@ -1,0 +1,130 @@
+/* ================================== */
+/* == 1. DESKTOP STYLES (1024px+)  == */
+/* ================================== */
+.aboutDes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 3rem;
+  min-height: 100vh;
+  flex-direction: row;
+}
+
+.imageWrapper {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image {
+  border-radius: 28px;
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.textWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 500px;
+  text-align: left;
+}
+
+.textWrapper h2 {
+  font-size: 2.75rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+}
+
+.item {
+  margin-bottom: 1.75rem;
+}
+
+.item h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.item p {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ================================== */
+/* == 2. TABLET STYLES (<= 1024px) == */
+/* ================================== */
+@media (max-width: 1024px) {
+  .aboutDes {
+    flex-direction: column; 
+    min-height: auto;
+    padding: 4rem 2rem;
+    gap: 2rem; /* Kurangi jarak antara gambar dan teks */
+  }
+
+  /* PERBAIKAN GAMBAR */
+  .imageWrapper {
+    width: 100%;
+    padding: 5rem; /* Beri sedikit padding agar tidak menempel */
+  }
+  .image {
+    max-width: 100%; /* Biarkan gambar mengambil lebar penuh */
+    border-radius: 24px;
+  }
+
+  /* PERBAIKAN PERATAAN TEKS */
+  .textWrapper {
+    max-width: 600px; 
+    width: 100%;
+    align-items: flex-start; /* Mulai dari kiri */
+    text-align: left; /* Pastikan semua teks rata kiri */
+  }
+  .textWrapper h2 {
+    /* Pusatkan judul utama saja */
+    text-align: center;
+    width: 100%;
+  }
+}
+
+/* ================================== */
+/* == 3. MOBILE LANDSCAPE (<= 480px) == */
+/* ================================== */
+@media (max-width: 480px) {
+  .aboutDes {
+    padding: 3rem 1.5rem;
+  }
+  .imageWrapper {
+    width: 100%;
+    padding: 2rem; /* Beri sedikit padding agar tidak menempel */
+  }
+  .textWrapper h2 {
+    font-size: 2.2rem;
+  }
+  .item h3 {
+    font-size: 1.15rem;
+  }
+  .item p {
+    font-size: 0.95rem;
+  }
+}
+
+/* ================================== */
+/* == 4. MOBILE PORTRAIT (<= 320px) == */
+/* ================================== */
+@media (max-width: 320px) {
+  .aboutDes {
+    padding: 3rem 1rem;
+  }
+  .textWrapper h2 {
+    font-size: 2rem;
+  }
+}

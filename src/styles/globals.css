@@ -1,0 +1,62 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'SaanTRIAL', sans-serif;
+    list-style: none;
+    text-decoration: none;
+}
+
+html, body {
+    background-color: white;
+    scroll-behavior: smooth;
+    /* overflow-x: hidden; */
+}
+
+.lanjut {
+    height: 1000vh;
+}
+
+.cellphone {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: top 0.3s ease;
+}
+
+.cellphone img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Lapisan konten utama (lapisan atas) */
+.main-content {
+  position: relative; /* Diperlukan untuk z-index */
+  z-index: 2; /* wajib posisinya di atas footer */
+  background-color: #ffffff;
+  /* Sudut melengkung yang akan "mengungkap" footer */
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+
+  /* PERBAIKAN: Pindahkan 'overflow-x: hidden' ke sini */
+  overflow-x: hidden;
+}
+
+/* Lapisan footer (lapisan bawah) */
+.footer-reveal {
+  position: sticky; /* properti kunci!!!! */
+  bottom: 0; /* Menempel di bagian bawah viewport */
+  z-index: 1; /* Posisinya di bawah .main-content */
+  min-height: 100px; /* Tetap pertahankan tinggi minimal */
+}
+
+
+/* Latar belakang utama (ungu) yang membungkus main dan footer */
+.page-background {
+  background: linear-gradient(135deg, #2c077d, #5b2fb5);
+  position: relative;
+  z-index: 1;
+}
+
