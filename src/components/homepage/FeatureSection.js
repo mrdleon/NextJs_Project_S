@@ -45,7 +45,8 @@ export default function FeatureSection() {
             <span className={styles.stepNumber}>1</span>
             <div className={styles.stepContent}>
               <h3>Sign up</h3>
-              <p>Takes two minutes. Maybe less if you're a genie.</p>
+              {/* PERBAIKAN: Mengganti ' dengan &apos; */}
+              <p>Takes two minutes. Maybe less if you&apos;re a genie.</p>
             </div>
           </li>
           <li>

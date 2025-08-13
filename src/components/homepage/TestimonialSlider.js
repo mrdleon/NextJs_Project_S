@@ -2,30 +2,30 @@
 import styles from '../../styles/homestyle/TestimonialSlider.module.css';
 import { useEffect, useRef, useState } from 'react';
 
+// PERBAIKAN 1: Hapus kutip ganda dari dalam data teks
 const rawTestimonials = [
   {
-    text: `"lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."`,
+    text: `lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.`,
     name: 'Shannonlees',
     borderColor: '#e9c46a', 
   },
   {
-    text: `"lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."`,
+    text: `lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`,
     name: 'Julian',
     borderColor: '#f4a261', 
   },
   {
-    text: `"lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."`,
+    text: `lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.`,
     name: 'Darsalinas',
     borderColor: '#e76f51', 
   },
   {
-    text: `"i love children"`,
+    text: `i love children`,
     name: 'Fariz',
     borderColor: '#2a9d8f', 
   },
 ];
 
-// Kembali ke cloning 2 item untuk efek 'peeking' di desktop
 const testimonials = [
   ...rawTestimonials.slice(-2),
   ...rawTestimonials,
@@ -33,7 +33,7 @@ const testimonials = [
 ];
 
 export default function TestimonialSlider() {
-  const [index, setIndex] = useState(2); // Mulai dari item "real" pertama
+  const [index, setIndex] = useState(2);
   const [transitionEnabled, setTransitionEnabled] = useState(true);
   const sliderRef = useRef(null);
   const intervalRef = useRef(null);
@@ -54,14 +54,10 @@ export default function TestimonialSlider() {
       } else {
         sliderRef.current.style.transition = 'none';
       }
-      // Logika pergeseran untuk desktop (fixed width)
-      const cardWidth = 340; // Lebar kartu (320px) + total margin (20px)
+      const cardWidth = 340;
       const offset = `calc(-${cardWidth / 2}px - ${index * cardWidth}px)`;
-      
-      // Logika pergeseran untuk mobile (percentage)
       const mobileOffset = `translateX(-${index * 100}%)`;
 
-      // Terapkan style yang berbeda berdasarkan ukuran layar
       if (window.innerWidth > 1024) {
         sliderRef.current.style.transform = `translateX(${offset})`;
       } else {
@@ -107,13 +103,13 @@ export default function TestimonialSlider() {
           onTransitionEnd={handleTransitionEnd}
         >
           {testimonials.map((item, i) => (
-            // Bungkus kartu di dalam slide wrapper
             <div className={styles.slide} key={i}>
               <div
                 className={styles.card}
                 style={{ borderTop: `5px solid ${item.borderColor}` }}
               >
-                <p>"{item.text}"</p>
+                {/* PERBAIKAN 2: Gunakan entitas HTML untuk kutip */}
+                <p>&ldquo;{item.text}&rdquo;</p>
                 <strong>- {item.name}</strong>
               </div>
             </div>

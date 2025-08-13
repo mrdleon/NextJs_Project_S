@@ -8,7 +8,8 @@ export default function AboutIntro() {
         Making money work for you.
       </h1>
       <p className={styles.subheadline}>
-        We're on a mission to help you ditch the debt trap, live beyond your next paycheck, and actually get the help you need when you need it.
+        {/* PERBAIKAN: Mengganti ' dengan &apos; */}
+        We&apos;re on a mission to help you ditch the debt trap, live beyond your next paycheck, and actually get the help you need when you need it.
       </p>
 
       <div className={styles.imageContainer}>
