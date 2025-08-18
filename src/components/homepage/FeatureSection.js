@@ -37,7 +37,6 @@ export default function FeatureSection() {
         />
       </div>
 
-      {/* Kontainer Utama di Tengah */}
       <div className={styles.mainCard}>
         <h2>How to Genie your money.</h2>
         <ol className={styles.steps}>
@@ -45,7 +44,6 @@ export default function FeatureSection() {
             <span className={styles.stepNumber}>1</span>
             <div className={styles.stepContent}>
               <h3>Sign up</h3>
-              {/* PERBAIKAN: Mengganti ' dengan &apos; */}
               <p>Takes two minutes. Maybe less if you&apos;re a genie.</p>
             </div>
           </li>

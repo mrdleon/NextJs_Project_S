@@ -14,7 +14,6 @@ function MyApp({ Component, pageProps }) {
 
       <Header />
 
-      {/* 👇 BUAT LAPISAN BARU DI SINI 👇 */}
       <div className="page-background">
         <main className="main-content">
           <Component {...pageProps} />

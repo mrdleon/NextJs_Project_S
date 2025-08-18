@@ -2,7 +2,7 @@
 import styles from '../../styles/homestyle/TestimonialSlider.module.css';
 import { useEffect, useRef, useState } from 'react';
 
-// PERBAIKAN 1: Hapus kutip ganda dari dalam data teks
+// PERBAIKAN : Hapus kutip ganda dari dalam data teks
 const rawTestimonials = [
   {
     text: `lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.`,
